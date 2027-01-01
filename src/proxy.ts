@@ -1,10 +1,15 @@
-import type { NextRequest } from "next/server";
-import { isApiPath, isPublicPage, ROUTES } from "@/config/routes";
+import { NextResponse, type NextRequest } from "next/server";
+import { isApiPath, isPublicPage, isSessionlessPage, ROUTES } from "@/config/routes";
 import { updateSession } from "@/lib/supabase/proxy";
 
 export async function proxy(request: NextRequest) {
-  const { isAuthenticated, response, redirect } = await updateSession(request);
   const { pathname, search } = request.nextUrl;
+
+  // Trang chủ và game không cần phiên đăng nhập: bỏ qua Supabase để chơi được
+  // ngay cả khi chưa cấu hình .env.local.
+  if (isSessionlessPage(pathname)) return NextResponse.next({ request });
+
+  const { isAuthenticated, response, redirect } = await updateSession(request);
 
   // Chỉ điều hướng khi mở trang. Route Handler (/apis/*) trả 401 JSON, còn
   // Server Action (POST) phải tự kiểm tra quyền bằng requireUser().

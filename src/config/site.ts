@@ -9,10 +9,10 @@ function resolveSiteUrl() {
 
 /** Thông tin dùng cho SEO. Chỉ import ở server vì SITE_URL không có trên client. */
 export const siteConfig = {
-  name: "Eternal Rift",
-  title: "Eternal Rift – Action RPG Roguelite vượt dungeon",
+  name: "Shadow Clone",
+  title: "Shadow Clone – The Ultimate Hide & Seek",
   description:
-    "Vượt dungeon 15 wave, chọn một nâng cấp sau mỗi wave, săn trang bị và chơi lại để mạnh hơn.",
+    "Trốn tìm bắn tỉa phong cách hoạt hình 3D: nguỵ trang theo cảnh vật, bày ba phân thân đánh lừa, hoặc cầm ống ngắm tìm ra người thật.",
   locale: "vi_VN",
   url: resolveSiteUrl(),
 };
